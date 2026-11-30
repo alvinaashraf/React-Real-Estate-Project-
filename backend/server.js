@@ -24,8 +24,19 @@ connectDB()
 //Middleware 
 // second step 
 const allowedOrigins = [
-    "  http://localhost:5173/"
-].filter(Boolean)
+  process.env.CLIENT_URL || 'http://localhost:5173'
+];
+
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error(`Not allowed by CORS: ${origin}`));
+    }
+  },
+  credentials: true
+}));
 
 
 app.use(cors({

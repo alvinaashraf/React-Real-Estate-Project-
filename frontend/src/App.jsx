@@ -8,6 +8,7 @@ const App = () => {
     <div>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/properties" element={<LandingPage />} />
       </Routes>
     </div>
   )

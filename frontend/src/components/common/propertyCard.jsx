@@ -1,7 +1,7 @@
 import React from "react"
 import { propertyCardStyles as s } from "../../assets/dummyStyles"
 import { useAuth } from "../../context/AuthContext"
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { HiArrowsExpand, HiHeart, HiOutlineHome, HiOutlineUserGroup, HiShieldCheck } from "react-icons/hi";
 import { HiOutlineHeart } from "react-icons/hi";
 import { FaEye } from "react-icons/fa";

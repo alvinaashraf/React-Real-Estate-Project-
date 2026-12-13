@@ -95,7 +95,7 @@ const LandingPage = () => {
   const fetchProperties = async (search = "") => {
     try {
       setLoading(true)
-      const res = await axios.get(`${API_URL}/api/properties?city=${search}`)
+      const res = await axios.get(`${API_URL}/api/property?city=${search}`)
       if (res.data.success) {
         setProperties(res.data.properties || res.data || [])
         setError(null)

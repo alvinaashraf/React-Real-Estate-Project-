@@ -176,8 +176,8 @@ export const updateProperty = async (req, res) => {
 
 export const deleteProperty = async (req, res) => {
     try {
-        const porperty = await Property.findById(req.params.id)
-        if(!porperty){
+        const property = await Property.findById(req.params.id)
+        if(!property){
             return res.status(404).json({
                 success: false,
                 message:"Property not Found "
@@ -186,16 +186,16 @@ export const deleteProperty = async (req, res) => {
 
 
         // check ownership 
-        if(porperty.seller.toString() !== req.user._id.toString()){
+        if(property.seller.toString() !== req.user._id.toString()){
         return res.status(403).json({
-            message: false, 
+            success: false, 
             message: "You are not Authorized Seller  "
         })
         }
 
 
         // delete image 
-        for(let imageUrl of property.images ){
+        for(let imageUrl of property.images){
             const publicId = imageUrl.split("/").pop().split(".")[0]
             await cloudinary.uploader.destroy("properties/" + publicId)
         }
@@ -220,8 +220,8 @@ export const deleteProperty = async (req, res) => {
 
 export const updatePropertyStatus = async (req, res) => {
     try {
-            const porperty = await Property.findById(req.params.id)
-        if(!porperty){
+        const property = await Property.findById(req.params.id)
+        if(!property){
             return res.status(404).json({
                 success: false,
                 message:"Property not Found "
@@ -230,17 +230,17 @@ export const updatePropertyStatus = async (req, res) => {
 
 
         // check ownership 
-        if(porperty.seller.toString() !== req.user._id.toString()){
+        if(property.seller.toString() !== req.user._id.toString()){
         return res.status(403).json({
-            message: false, 
+            success: false, 
             message: "You are not Authorized Seller  "
         })
         }
 
 
 
-        porperty.status = req.body.status;
-        await porperty.save(); 
+        property.status = req.body.status;
+        await property.save(); 
         res.json({
             success: true, 
             message: "Property Status Updated Successfully ",
@@ -345,65 +345,63 @@ export const getAllProperties = async (req, res) => {
 // to get property details 
 export const getPropertyDetails = async (req, res) => {
   try {
-    
-           const porperty = await Property.findById(req.params.id).populate("seller", "name email phone profilePic")
-        if(!porperty){
-            return res.status(404).json({
-                success: false,
-                message:"Property not Found "
-            })
-        }
+    const property = await Property.findById(req.params.id)
+      .populate("seller", "name email phone profilePic");
 
-        // unique view tracking by id 
-        let visitorId = req.ip;
-        const authHeader = req.headers.authorization; 
-        if(authHeader && authHeader.startsWith("Bearer")){
-          try {
-            const token = authHeader.split(" ")[1];
-            const decoded = jwt.verify(token, process.env.JWT_SECRET)
-            visistorId = decoded.id;
+    if (!property) {
+      return res.status(404).json({
+        success: false,
+        message: "Property not Found ",
+      });
+    }
 
+    // unique view tracking by id
+    let visitorId = req.ip;
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith("Bearer")) {
+      try {
+        const token = authHeader.split(" ")[1];
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        visitorId = decoded.id;
+      } catch (error) {
+        // Keep the IP-based visitor ID when the token is invalid.
+      }
+    }
 
+    const isSellerChecking =
+      property.seller && visitorId === property.seller._id.toString();
 
-          } catch (error) {
-            
-          }
-        }
+    if (
+      !isSellerChecking &&
+      !property.viewedBy.includes(visitorId)
+    ) {
+      property.views += 1;
+      property.viewedBy.push(visitorId);
+      await property.save();
+    }
 
-        const isSellerChecking = visitorId === property.seller._id.toString();
-        // only increase views if not seller but if he edit then increase views 
-        if(!isSellerChecking && !property.viewedBy.includes(visitorId)){
+    const similarProperties = await Property.find({
+      _id: { $ne: property._id },
+      city: property.city,
+      propertyType: property.propertyType,
+      status: property.status,
+    })
+      .limit(4)
+      .select("title price images city area propertyType bhk areaSize status ");
 
-          property.views += 1 ;
-          property.viewedBy.push(visitorId)
-          await property.save()
-
-        }
-
-        const similarProperties = await Property.find({
-          _id: {$ne: property._id },
-          city: property.city, 
-          propertyType: property.propertyType,
-          status: property.status
-        }).limit(4).select("title price images city area propertyType bhk areaSize status ")
-
-        res.json({
-          success: true, 
-          property, 
-          similarProperties
-        })
-
-
-
-
+    res.json({
+      success: true,
+      property,
+      similarProperties,
+    });
   } catch (error) {
+    console.error("GET_PROPERTY_DETAILS_ERROR:", error);
     res.status(500).json({
       success: false,
-      message: message,
-      error: error.message,
+      message: error.message,
     });
   }
-}
+};
 
 
 
@@ -411,59 +409,53 @@ export const getPropertyDetails = async (req, res) => {
 
 export const getSellerDashboard = async (req, res) => {
   try {
-    const sellerId = req.user._id; 
-    const totalProperties = await Property.countDocuments({seller: sellerId })
-    const activeListing = await Property.countDocuments({seller: sellerId, status: "sale"})
-    const soldProperties = await Property.countDocuments({seller: sellerId, status: "sold"})
-    const totalInquiry = await Inquiry.countDocuments({seller: sellerId })
-
-    // calculate total Views for all properties 
+    const sellerId = req.user._id;
+    const totalProperties = await Property.countDocuments({ seller: sellerId });
+    const activeListing = await Property.countDocuments({ seller: sellerId, status: "sale" });
+    const soldProperties = await Property.countDocuments({ seller: sellerId, status: "sold" });
+    const totalInquiry = await Inquiry.countDocuments({ seller: sellerId });
 
     const viewsData = await Property.aggregate([
-      {$match: {seller: sellerId}},
-      {$group: {_id: null, totalViews: {$sum: "$views"}}}
-    ])
-    const totalViews = viewsData.length > 0 ? viewsData[0].totalViews : 0; 
-    res.json({
-      success: true, 
-      stats: [totalProperties, activeListing, soldProperties, totalInquiry, totalViews]
-    })
+      { $match: { seller: sellerId } },
+      { $group: { _id: null, totalViews: { $sum: "$views" } } },
+    ]);
+    const totalViews = viewsData.length > 0 ? viewsData[0].totalViews : 0;
 
-    
+    res.json({
+      success: true,
+      stats: [totalProperties, activeListing, soldProperties, totalInquiry, totalViews],
+    });
   } catch (error) {
-     res.status(500).json({
+    res.status(500).json({
       success: false,
-      message: message,
-      error: error.message,
+      message: error.message,
     });
   }
-}
+};
 
 
 
 // get properties count by type 
 export const getPropertyCount = async (req, res) => {
   try {
-    
-      const counts = await Property.aggregate([
+    const counts = await Property.aggregate([
       { $match: { status: "sale" } },
-      { $group: { _id: "$propertyType", count: { $sum: 1 } } }
+      { $group: { _id: "$propertyType", count: { $sum: 1 } } },
     ]);
 
     const formattedCounts = counts.reduce((acc, curr) => {
       acc[curr._id] = curr.count;
       return acc;
-    }, {});   
+    }, {});
 
     res.json({
-      success: true, 
-      counts: formattedCounts
-    })
+      success: true,
+      counts: formattedCounts,
+    });
   } catch (error) {
-      res.status(500).json({
+    res.status(500).json({
       success: false,
-      message: message,
-      error: error.message,
+      message: error.message,
     });
   }
-}
+};

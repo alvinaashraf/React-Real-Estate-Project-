@@ -6,12 +6,13 @@ import Properties from './pages/shared/properties.jsx'
 import PropertyDetails from './pages/shared/propertyDetails.jsx'
 import Register from './pages/auth/Register.jsx'
 import VerifyEmail from './pages/auth/VerifyEmail.jsx'
+import Login from './pages/auth/Login.jsx'
 
 const App = () => {
   return (
     <div>
       <Routes>
-    
+       <Route path="/login" element={<Login />} />
           <Route path="/verify-email" element={<VerifyEmail />} />
           <Route path="/register" element={<Register />} />
         <Route path="/" element={<LandingPage />} />

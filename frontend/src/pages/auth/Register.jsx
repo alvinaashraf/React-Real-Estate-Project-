@@ -7,7 +7,7 @@ import { HiEye, HiEyeOff } from "react-icons/hi";
 
 const Register = () => {
 
-    const [formData, setFormData] = useState({ name: "", email: "", role: "buyer" })
+    const [formData, setFormData] = useState({ name: "", email: "", password: "", role: "buyer" })
     const [error, setError] = useState("")
     const [success, setSuccess] = useState("")
     const [isLoading, setIsLoading] = useState(false)

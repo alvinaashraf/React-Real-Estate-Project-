@@ -281,7 +281,7 @@ const LandingPage = () => {
                 <p className={s.badgeText}> Inspected by our professional team  </p>
               </div>
 
-              <span className={s.preApproved0} Pre-Approved></span>
+              <span className={s.preApproved0}></span>
             </div>
 
 

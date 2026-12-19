@@ -4,11 +4,16 @@ import { Routes, Route } from 'react-router-dom'
 import LandingPage from './pages/shared/landingPage.jsx'
 import Properties from './pages/shared/properties.jsx'
 import PropertyDetails from './pages/shared/propertyDetails.jsx'
+import Register from './pages/auth/Register.jsx'
+import VerifyEmail from './pages/auth/VerifyEmail.jsx'
 
 const App = () => {
   return (
     <div>
       <Routes>
+    
+          <Route path="/verify-email" element={<VerifyEmail />} />
+          <Route path="/register" element={<Register />} />
         <Route path="/" element={<LandingPage />} />
         <Route path="/properties" element={<Properties />} />
           <Route path="/property/:id"  element={<PropertyDetails />} />

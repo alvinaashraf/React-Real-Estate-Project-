@@ -18,7 +18,7 @@ const PropertyCard = ({property, renderActions, isWishlisted, onToggleWishlist})
 
     const handleWishlist = (e) => {
         e.preventDefault();
-        e.stopPropogation()
+        e.stopPropagation()
 
         if(!user){
             navigate("/login")
@@ -57,7 +57,7 @@ const PropertyCard = ({property, renderActions, isWishlisted, onToggleWishlist})
 )}
 
 <span className={s.badgeVerified}>
-<handleWishlist  size={14}/> Verified 
+<HiShieldCheck size={14} /> Verified
 </span>
 </div>
 

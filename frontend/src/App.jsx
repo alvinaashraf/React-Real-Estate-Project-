@@ -7,11 +7,13 @@ import PropertyDetails from './pages/shared/propertyDetails.jsx'
 import Register from './pages/auth/Register.jsx'
 import VerifyEmail from './pages/auth/VerifyEmail.jsx'
 import Login from './pages/auth/Login.jsx'
+import ForgotPassword from './pages/auth/ForgotPassword.jsx'
 
 const App = () => {
   return (
     <div>
       <Routes>
+        <Route path='/forgot-password' element={<ForgotPassword /> } />
        <Route path="/login" element={<Login />} />
           <Route path="/verify-email" element={<VerifyEmail />} />
           <Route path="/register" element={<Register />} />

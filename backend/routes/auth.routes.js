@@ -11,6 +11,6 @@ authRouter.post('/verify-email', verifyEmail)
 authRouter.get("/me", protect , getProfile)
 
 authRouter.post("/forgot-password", forgotPassword)
-authRouter.post("/reset-password/:token ", resetPassword)
+authRouter.post("/reset-password/:token", resetPassword)
 
 export default authRouter

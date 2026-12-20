@@ -31,19 +31,19 @@ const sendEmail = async (options) => {
             method: "POST",
             headers: {
                 "api-key": BREVO_API_KEY,
-                "Content-Type":"application/json ",
+                "Content-Type":"application/json",
                 "Accept":"application/json"
             },
             body: JSON.stringify(data)
         });
 
         const result = await response.json();
-        if(response.ok){
-            console.log("Email Sent Successfully ", result )
-        }
-        else{
+        if(!response.ok){
             console.error("Error sending email:", result );
+            throw new Error(result.message || "Email provider rejected the request");
         }
+
+        console.log("Email Sent Successfully ", result )
 
 
     } catch (error) {

@@ -8,11 +8,13 @@ import Register from './pages/auth/Register.jsx'
 import VerifyEmail from './pages/auth/VerifyEmail.jsx'
 import Login from './pages/auth/Login.jsx'
 import ForgotPassword from './pages/auth/ForgotPassword.jsx'
+import ResetPassword from './pages/auth/ResetPassword.jsx'
 
 const App = () => {
   return (
     <div>
       <Routes>
+        <Route path='/reset-password/:token' element={<ResetPassword/>} />
         <Route path='/forgot-password' element={<ForgotPassword /> } />
        <Route path="/login" element={<Login />} />
           <Route path="/verify-email" element={<VerifyEmail />} />

@@ -48,7 +48,7 @@ export const updateProfile = async (req, res) => {
 
         // cloudinary for image handing  
         if(req.file){
-            const result = await uploadToCloudinary(req,file.buffer, "profiles")
+            const result = await uploadToCloudinary(req.file.buffer, "profiles")
             user.profilePic = result.secure_url; 
 
         }
@@ -71,9 +71,7 @@ export const updateProfile = async (req, res) => {
         }
         const updatedUser = await user.save();
 
-        res.json({success: true, message: "Profile updated success" , updatedUser})
-
-        res.status(200).json({success: true, user });
+        res.status(200).json({success: true, message: "Profile updated successfully", user: updatedUser});
 
 
     } catch (error) {

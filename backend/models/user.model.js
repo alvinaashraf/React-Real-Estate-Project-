@@ -22,8 +22,8 @@ const userSchema = new mongoose.Schema({
         default: "buyer"
     }, 
     phone:{
-        type: Boolean, 
-        default: false
+        type: String,
+        default: ""
     }, 
     profilePic : {
         type: String },

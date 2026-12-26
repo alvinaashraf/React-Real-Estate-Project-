@@ -34,13 +34,12 @@ const ResetPassword = () => {
 
             if(res.data.success){
                 setSuccess("Password reset successful redirecting to login")
+                setTimeout(() => {
+                    navigate("/login")
+                }, 2000);
             }
-
-            setTimeout(() => {
-                navigate("/login")
-            }, 2000);
         } catch (error) {
-            setError("API Failt ", res.data.message)
+            setError(error.response?.data?.message || "Could not reset password. Please try again.")
         }
         finally{
             setIsLoading(false)

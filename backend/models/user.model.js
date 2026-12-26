@@ -45,7 +45,7 @@ const userSchema = new mongoose.Schema({
         resetPasswordToken:{
             type: String 
         }, 
-        resetPasswordExpired: {
+        resetPasswordExpire: {
             type: Date
         },
       

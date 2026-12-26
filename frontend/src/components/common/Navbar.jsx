@@ -9,6 +9,7 @@ const NavBar = () => {
 
     const [isOpen, setIsOpen] = useState(false)
     const { user, logout } = useAuth();
+    const role = String(user?.role ?? "").trim().toLowerCase();
 
     // toggle manu on mobile 
 
@@ -18,14 +19,14 @@ const NavBar = () => {
     // navlinks 
     const navLinks = (
         <>
-            {(!user || user.role !== "buyer") && (
+            {(!user || role !== "buyer") && (
                 <Link to='/properties' className={s.navLink} onClick={() => setIsOpen(false)}>
                     Browse Properties
                 </Link>
             )}
 
 
-            {user && user.role === "buyer" && (
+            {user && role === "buyer" && (
                 <>
                     <Link to='/' className={s.navLink} onClick={() => setIsOpen(false)}>
                         Home
@@ -75,7 +76,7 @@ const NavBar = () => {
 
             {/* if user is seller  */}
 
-            {user && user.role === "seller" && (
+            {user && role === "seller" && (
                 <>
 
                     <Link to='/dashboard' className={s.navLink} onClick={() => setIsOpen(false)}>
@@ -89,7 +90,7 @@ const NavBar = () => {
 
             {/* if user is admin */}
 
-            {user && user.role === "admin" && (
+            {user && role === "admin" && (
                 <>
 
                     <Link to='/admin-dashboard' className={s.navLink} onClick={() => setIsOpen(false)}>

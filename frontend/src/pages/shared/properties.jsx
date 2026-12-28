@@ -76,7 +76,8 @@ const Properties = () => {
         try {
             const res = await axios.get(`${API_URL}/api/wishlist`,
                 { headers: { Authorization: `Bearer ${token}` } });
-            setWishlisted(res.data.filter((item) => item.property).map((item) => String(item.property._id)));
+            const wishlist = Array.isArray(res.data?.data) ? res.data.data : [];
+            setWishlisted(wishlist.filter((item) => item.property).map((item) => String(item.property._id)));
         } catch (error) {
             console.error("Error fetching wishlist:", error);
         }
@@ -92,12 +93,12 @@ const Properties = () => {
                 await axios.delete(`${API_URL}/api/wishlist/${propertyId}`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
-                setWishlisted(wishlisted.filter((id) => id !== propertyId));
+                setWishlisted((previous) => previous.filter((id) => id !== propertyId));
             } else {
-                await axios.post(`${API_URL}/api/wishlist`, { property: propertyId }, {
+                await axios.post(`${API_URL}/api/wishlist/${propertyId}`, {}, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
-                setWishlisted([...wishlisted, propertyId]);
+                setWishlisted((previous) => [...previous, propertyId]);
             }
         } catch (error) {
             console.error("Error toggling wishlist:", error);

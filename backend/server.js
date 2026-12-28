@@ -62,7 +62,7 @@ app.use("/api/property", propertyRouter)
 app.use("/api/inquiry", inquiryRouter)
 app.use("/api/wishlist", wishListRouter )
 app.use("/api/contact", contactRouter)
-app.use("/api.admin", adminRouter)
+app.use("/api/admin", adminRouter)
 app.use("/api/chat", chatRouter)
 
 app.get("/", (req, res) => {

@@ -24,7 +24,7 @@ const AdminSidebar = ({isOpen, onClose }) => {
     return (
 
       <>
-      <div className={s.backdrop(isOpen)} onClick={onclose}  />
+      <div className={s.backdrop(isOpen)} onClick={onClose}  />
 
       <aside className={s.sidebar(isOpen)}>
 <div className={s.logoContainer}>
@@ -34,7 +34,7 @@ const AdminSidebar = ({isOpen, onClose }) => {
 <nav className={s.navContainer}>
 
 {navItems.map((item)=> (
-<NavLink key={item.name} to={item.path} onClick={onclose} className={({isActive}) => s.navLink(isActive)} >
+<NavLink key={item.name} to={item.path} onClick={onClose} className={({isActive}) => s.navLink(isActive)} >
 
     <item.icon size={20} />
 {item.name}
@@ -44,7 +44,7 @@ const AdminSidebar = ({isOpen, onClose }) => {
 </nav>
 
 <div className={s.logoutContainer}>
-<button onClick={() => {onclose(); logout() }} className={s.logoutButton}>
+<button onClick={() => {onClose(); logout() }} className={s.logoutButton}>
 <HiOutlineLogout  size={20}/> Logout
 </button>
 </div>

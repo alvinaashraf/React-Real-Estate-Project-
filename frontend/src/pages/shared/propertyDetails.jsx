@@ -44,7 +44,8 @@ const PropertyDetails = () => {
           const wishListRes = await axios.get(`${API_URL}/api/wishlist`, {
             headers: { Authorization: `Bearer ${token}` }
           })
-          const found = wishListRes.data.some((item) => item.property?._id === id)
+          const wishlist = Array.isArray(wishListRes.data?.data) ? wishListRes.data.data : []
+          const found = wishlist.some((item) => String(item.property?._id) === id)
           setIsInWishlist(found);
         }
 
@@ -80,8 +81,8 @@ const PropertyDetails = () => {
         await axios.post(`${API_URL}/api/wishlist/${id}`, {}, {
           headers: { Authorization: `Bearer ${token}` }
         });
+        setIsInWishlist(true)
       }
-      setIsInWishlist(true);
     } catch (error) {
       setError(error.message);
     }

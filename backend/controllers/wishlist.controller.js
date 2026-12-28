@@ -1,4 +1,4 @@
-import WishList  from "../models/wishlist.models.js ";
+import WishList  from "../models/wishlist.models.js";
 
 // add to property to wishlist 
 
@@ -85,10 +85,9 @@ export const removeWishlist = async (req, res) => {
         }
 
 
-            res.status(200).json({
-            success: true, 
-            data, 
-            message:"Wishlist Removed Successfully"
+        res.status(200).json({
+            success: true,
+            message: "Wishlist Removed Successfully"
         })
 
 

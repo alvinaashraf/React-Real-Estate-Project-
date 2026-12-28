@@ -44,7 +44,8 @@ const LandingPage = () => {
         headers: { Authorization: `Bearer ${token}` }
       })
 
-      setWishlistedIds(res.data.filter((item) => item.property).map((item) => String(item.property._id)))
+      const wishlist = Array.isArray(res.data?.data) ? res.data.data : []
+      setWishlistedIds(wishlist.filter((item) => item.property).map((item) => String(item.property._id)))
     } catch (error) {
       console.log(error, "Failed to fetch widhlist ")
     }

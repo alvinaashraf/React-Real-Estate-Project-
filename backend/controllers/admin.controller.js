@@ -126,7 +126,7 @@ export const blockUser = async (req, res) => {
                     totalUsers,
                     totalProperties,
                     totalInquiries, 
-                    activeListing,
+                    activeListings: activeListing,
                     soldProperties
                 }
             });
